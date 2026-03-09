@@ -1,0 +1,135 @@
+---
+title: "Taller 02 – Estructuras de Datos en Python"
+author: "Andrés Jose Urquijo Parra"
+format:
+  html:
+    code-fold: false
+  pdf: default
+---
+
+# Ejercicio 1: Rutas de monitoreo (tuplas y listas)
+
+## Contexto
+Trabajas en un proyecto de conservación en la Sierra Nevada de Santa Marta. Los guardabosques realizan recorridos diarios y te envían las coordenadas de los puntos de avistamiento de fauna. Necesitas estructurar esta ruta temporal de forma segura, garantizando que las coordenadas individuales no se alteren, pero permitiendo que la ruta crezca a medida que reportan nuevos puntos.
+
+### Paso 1: Definir puntos como tuplas inmutables
+```{python}
+# Coordenadas de los puntos
+punto_1 = (11.1198, -74.0321)
+punto_2 = (11.1250, -74.0280)
+punto_3 = (11.1302, -74.0215)
+
+print("Puntos iniciales:")
+print(punto_1, punto_2, punto_3)
+```
+
+
+### Paso 2: Crear ruta como lista mutable
+
+```{python}
+ruta_avistamiento = [punto_1, punto_2, punto_3]
+print("Ruta inicial:", ruta_avistamiento)
+```
+
+### Paso 3: Agregar nuevo punto reportado
+
+```{python}
+nuevo_punto = (11.1355, -74.0150)
+ruta_avistamiento.append(nuevo_punto)
+print("Ruta actualizada:", ruta_avistamiento)
+```
+
+### Paso 4: Extraer el último punto dinámicamente
+
+```{python}
+ultimo_reporte = ruta_avistamiento[-1]  # indexación negativa
+print("Último punto reportado:", ultimo_reporte)
+```
+
+### Paso 5: Alturas de los puntos y cálculo de máximos
+
+```{python}
+elevaciones = [850.5, 920.0, 1050.2, 1180.8]
+max_elevacion = max(elevaciones)
+num_puntos = len(ruta_avistamiento)
+
+print("Elevación máxima alcanzada:", max_elevacion)
+print("Número total de puntos visitados:", num_puntos)
+```
+
+## Ejercicio 2: Metadatos y ecosistemas (diccionarios y conjuntos)
+
+### Contexto
+
+Diseñas el esquema de base de datos para los Parques Nacionales Naturales (PNN) y necesitas depurar listas de observaciones de campo con duplicados.
+
+
+### Paso 1: Crear diccionario del parque
+
+```{python}
+pnn_tayrona = {
+    "nombre": "PNN Tayrona",
+    "area_hectareas": 15000,
+    "abierto_turismo": True,
+    "ecosistemas": ["Manglar", "Bosque Seco", "Coral"]
+}
+
+print("Diccionario inicial del PNN Tayrona:", pnn_tayrona)
+```
+
+
+### Paso 2: Acceso seguro a clave inexistente
+
+```{python}
+fecha_creacion = pnn_tayrona.get("fecha_creacion", "Dato no disponible")
+print("Fecha de creación:", fecha_creacion)
+```
+
+### Paso 3: Agregar nueva clave
+
+
+```{python}
+pnn_tayrona["departamento"] = "Magdalena"
+print("Diccionario actualizado:", pnn_tayrona)
+```
+
+### Paso 4: Depurar observaciones duplicadas
+
+```{python}
+observaciones_crudas = ["Manglar", "Coral", "Bosque Seco", "Manglar", "Coral", "Matorral"]
+observaciones_unicas = set(observaciones_crudas)
+print("Observaciones únicas:", observaciones_unicas)
+```
+### Paso 5: Intersección con ecosistemas oficiales
+
+```{python}
+ecosistemas_oficiales = set(pnn_tayrona["ecosistemas"])
+ecosistemas_avistados = ecosistemas_oficiales.intersection(observaciones_unicas)
+print("Ecosistemas oficiales avistados hoy:", ecosistemas_avistados)
+```
+
+
+## Respuestas a preguntas de reflexión
+### Ejercicio 1
+
+Guardar las coordenadas individuales como tuplas inmutables garantiza que no se modifiquen accidentalmente. La ruta completa es mutable para poder agregar nuevos puntos sin alterar los anteriores.
+
+Intentar modificar la latitud directamente: punto_1[0] = 12.0000 dará error en Python (TypeError: 'tuple' object does not support item assignment).
+
+### Ejercicio 2
+
+En R, para almacenar los ecosistemas dentro de un objeto tipo lista, usarías:
+
+ecosistemas <- list("Manglar", "Bosque Seco", "Coral")
+
+list() permite almacenar elementos heterogéneos y anidables, a diferencia de c() que a veces coacciona tipos y aplana la estructura.
+
+Pregunta general: Slicing
+
+En Python, ruta[1:3] devuelve los elementos de índice 1 y 2 (el extremo superior no se incluye).
+
+En R, ruta[1:3] devuelve los elementos 1, 2 y 3 (incluye ambos extremos).
+
+En Julia, ruta[1:3] también incluye los extremos 1, 2 y 3.
+
+Por eso, el mismo slice devuelve diferente cantidad de elementos según el lenguaje.
